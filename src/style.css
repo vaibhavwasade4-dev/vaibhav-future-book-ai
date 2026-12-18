@@ -1,0 +1,64 @@
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #101827;
+  color: white;
+}
+
+.app {
+  max-width: 650px;
+  margin: auto;
+  padding: 25px 16px;
+  text-align: center;
+}
+
+h1 {
+  color: #55d6ff;
+  font-size: 30px;
+}
+
+h2 {
+  color: #ffd166;
+}
+
+p {
+  color: #d1d5db;
+  line-height: 1.6;
+}
+
+select {
+  padding: 12px;
+  border-radius: 10px;
+  margin: 15px;
+}
+
+.menu {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+button {
+  background: #2563eb;
+  color: white;
+  border: none;
+  padding: 16px 8px;
+  border-radius: 12px;
+  font-size: 14px;
+}
+
+button:active {
+  background: #0ea5e9;
+}
+
+@media (max-width: 400px) {
+  .menu {
+    grid-template-columns: 1fr;
+  }
+}
