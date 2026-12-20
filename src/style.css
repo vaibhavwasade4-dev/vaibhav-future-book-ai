@@ -6,55 +6,97 @@
 body {
   margin: 0;
   font-family: Arial, sans-serif;
-  background: #101827;
+  background: linear-gradient(135deg, #101827, #172554);
   color: white;
 }
 
 .app {
   max-width: 650px;
   margin: auto;
-  padding: 25px 16px;
+  padding: 24px 16px;
   text-align: center;
 }
 
-h1 {
-  color: #55d6ff;
-  font-size: 30px;
+.top {
+  background: linear-gradient(120deg, #2563eb, #7c3aed);
+  padding: 28px 12px;
+  border-radius: 20px;
+  margin-bottom: 24px;
+  box-shadow: 0 8px 25px #0006;
 }
 
-h2 {
-  color: #ffd166;
+.top h1 {
+  font-size: 25px;
 }
 
-p {
-  color: #d1d5db;
-  line-height: 1.6;
+.top p {
+  font-size: 16px;
+}
+
+.language {
+  margin: 20px 0;
 }
 
 select {
-  padding: 12px;
-  border-radius: 10px;
-  margin: 15px;
+  display: block;
+  width: 100%;
+  padding: 14px;
+  margin-top: 10px;
+  border-radius: 12px;
+  font-size: 16px;
+}
+
+h2 {
+  color: #93c5fd;
 }
 
 .menu {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 12px;
-  margin-top: 20px;
+  margin: 22px 0;
 }
 
 button {
   background: #2563eb;
   color: white;
   border: none;
-  padding: 16px 8px;
   border-radius: 12px;
-  font-size: 14px;
+  padding: 16px 8px;
+  font-size: 15px;
+  cursor: pointer;
 }
 
 button:active {
-  background: #0ea5e9;
+  background: #7c3aed;
+}
+
+.assistant, .result {
+  background: #1e293b;
+  border: 1px solid #475569;
+  padding: 20px;
+  border-radius: 18px;
+  margin-top: 25px;
+}
+
+textarea {
+  width: 100%;
+  min-height: 110px;
+  padding: 14px;
+  border-radius: 12px;
+  font-size: 16px;
+  margin: 12px 0;
+}
+
+.assistant button {
+  width: 100%;
+  background: #16a34a;
+}
+
+footer {
+  margin-top: 35px;
+  color: #cbd5e1;
+  font-size: 13px;
 }
 
 @media (max-width: 400px) {
