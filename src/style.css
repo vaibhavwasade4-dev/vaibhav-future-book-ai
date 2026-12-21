@@ -104,3 +104,57 @@ footer {
     grid-template-columns: 1fr;
   }
 }
+
+/* VAIBHAV FUTURE BOOK AI - Global Design */
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #101827, #172554, #312e81);
+}
+
+button {
+  cursor: pointer;
+  transition: 0.3s ease;
+  border: none;
+  border-radius: 12px;
+  font-weight: bold;
+}
+
+button:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.15);
+}
+
+input, textarea {
+  background: #ffffff;
+  color: #172554;
+  border: 2px solid #6366f1;
+  outline: none;
+}
+
+.menu {
+  gap: 15px;
+}
+
+.menu > * {
+  border-radius: 16px;
+  padding: 16px;
+  background: rgba(255,255,255,0.10);
+  border: 1px solid rgba(255,255,255,0.18);
+}
+
+.assistant {
+  border-radius: 20px;
+  padding: 18px;
+  background: linear-gradient(135deg, #1e40af, #6d28d9);
+  box-shadow: 0 8px 25px rgba(0,0,0,0.25);
+}
+
+footer {
+  text-align: center;
+  padding: 20px;
+}
