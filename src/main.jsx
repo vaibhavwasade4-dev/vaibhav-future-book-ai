@@ -4,99 +4,133 @@ import { createRoot } from "react-dom/client";
 import "./style.css";
 
 function App() {
-  const [language, setLanguage] = useState("हिन्दी");
-  const [section, setSection] = useState("");
+  const [section, setSection] = useState("Home");
   const [question, setQuestion] = useState("");
+  const [assistant, setAssistant] = useState("");
 
-  const translations = {
-    "हिन्दी": {
-      subtitle: "आपका स्मार्ट AI शिक्षा साथी",
-      heading: "आप क्या सीखना चाहते हैं?",
-      ai: "AI स्टडी असिस्टेंट",
-      ask: "अपना सवाल यहाँ लिखें...",
-      send: "सवाल भेजें",
-      subjects: ["स्कूल शिक्षा", "कॉलेज और यूनिवर्सिटी",
-      "कंप्यूटर और टेक्नोलॉजी", "सरकारी नौकरी",
-      "प्राइवेट नौकरी", "बिजनेस आइडियाज", "नई भाषाएँ"]
-    },
-    "मराठी": {
-      subtitle: "तुमचा स्मार्ट AI शिक्षण साथी",
-      heading: "तुम्हाला काय शिकायचे आहे?",
-      ai: "AI अभ्यास सहाय्यक",
-      ask: "तुमचा प्रश्न लिहा...",
-      send: "प्रश्न पाठवा",
-      subjects: ["शालेय शिक्षण", "कॉलेज आणि विद्यापीठ",
-      "कॉम्प्युटर आणि टेक्नॉलॉजी", "सरकारी नोकरी",
-      "खाजगी नोकरी", "व्यवसाय कल्पना", "नवीन भाषा"]
-    },
-    "English": {
-      subtitle: "Your Smart AI Learning Partner",
-      heading: "What do you want to learn?",
-      ai: "AI Study Assistant",
-      ask: "Write your question here...",
-      send: "Send Question",
-      subjects: ["School Education", "College & University",
-      "Computer & Technology", "Government Jobs",
-      "Private Jobs", "Business Ideas", "Learn Languages"]
-    }
-  };
-
-  const t = translations[language];
+  const features = [
+    ["🎓", "Education", "Class 1–PhD"],
+    ["🌍", "Courses", "MBA, MCA..."],
+    ["🏛️", "Universities", "Worldwide"],
+    ["💼", "Business", "Ideas"],
+    ["🏢", "Government", "Jobs"],
+    ["📝", "Job Exam", "Preparation"]
+  ];
 
   return (
     <div className="app">
-      <header className="top">
-        <h1>📚 VAIBHAV FUTURE BOOK</h1>
-        <p>{t.subtitle}</p>
+      <header className="header">
+        <div className="logo">🌍</div>
+        <div>
+          <h1>VAIBHAV</h1>
+          <h2>FUTURE BOOK <span>AI</span></h2>
+          <p>Your AI Study & Career Partner 👑</p>
+        </div>
+        <div className="settings">🔔 ⚙️</div>
       </header>
 
-      <div className="language">
-        <label>🌍 Language / भाषा</label>
-        <select value={language}
-          onChange={(e) => setLanguage(e.target.value)}>
-          <option>हिन्दी</option>
-          <option>मराठी</option>
-          <option>English</option>
-        </select>
+      <div className="welcome">
+        <h2>👋 Hello, Vaibhav!</h2>
+        <p>What would you like to learn today?</p>
       </div>
 
-      <h2>{t.heading}</h2>
+      <h3 className="heading">Meet Your AI Assistants</h3>
 
-      <div className="menu">
-        {t.subjects.map((item, index) => (
-          <button key={index}
-            onClick={() => setSection(item)}>
-            {["📚","🎓","💻","🏛️","💼","🚀","🌍"][index]} {item}
+      <div className="assistants">
+        <div className="assistant vijay">
+          <div className="avatar">👨🏻‍💻</div>
+          <h2>Vijay AI</h2>
+          <p>Your Study & Career Guide</p>
+          <button onClick={() => setAssistant("Vijay AI")}>
+            Chat Now →
+          </button>
+        </div>
+
+        <div className="assistant priya">
+          <div className="avatar">👩🏻‍💻</div>
+          <h2>Priya AI</h2>
+          <p>Your Study & Support Friend</p>
+          <button onClick={() => setAssistant("Priya AI")}>
+            Chat Now →
+          </button>
+        </div>
+      </div>
+
+      <div className="vraj">
+        👑 V Raj
+      </div>
+
+      <h3 className="heading">Explore Your Future</h3>
+
+      <div className="features">
+        {features.map((item, index) => (
+          <button
+            className={"feature feature" + index}
+            key={item[1]}
+            onClick={() => setSection(item[1])}
+          >
+            <span>{item[0]}</span>
+            <b>{item[1]}</b>
+            <small>{item[2]}</small>
           </button>
         ))}
       </div>
 
-      <div className="assistant">
-        <h2>🤖 {t.ai}</h2>
-        <p>VAIBHAV FUTURE BOOK AI</p>
-        <textarea
-          value={question}
-          onChange={(e) => setQuestion(e.target.value)}
-          placeholder={t.ask}
-        />
-        <button onClick={() =>
-          setSection("AI सुविधा अभी सर्वर से जोड़नी बाकी है।")}>
-          {t.send}
+      <div className="extra">
+        <button onClick={() => setSection("All Languages")}>
+          🌐 All Languages →
+        </button>
+        <button onClick={() => setSection("AI Tools")}>
+          🚀 AI Tools →
+        </button>
+        <button onClick={() => setSection("Future Planner")}>
+          📅 Personal Future Planner →
         </button>
       </div>
 
-      {section && (
+      <div className="chatbox">
+        <h3>{assistant || "🤖 AI Study Assistant"}</h3>
+        <p>
+          {assistant
+            ? "Welcome! What would you like help with?"
+            : "Ask your study, career or business question."}
+        </p>
+        <textarea
+          value={question}
+          onChange={(e) => setQuestion(e.target.value)}
+          placeholder="Write your question here..."
+        />
+        <button onClick={() => {
+          if (question.trim()) {
+            setSection("Your question: " + question);
+          }
+        }}>
+          Send Question →
+        </button>
+      </div>
+
+      {section !== "Home" && (
         <div className="result">
-          <h2>{section}</h2>
-          <p>यह सुविधा तैयार करने का अगला चरण है।</p>
-          <button onClick={() => setSection("")}>Back / वापस</button>
+          <h3>{section}</h3>
+          <p>This section is ready for the next development stage.</p>
+          <button onClick={() => setSection("Home")}>
+            ← Back to Home
+          </button>
         </div>
       )}
 
       <footer>
-        <p>© 2026 VAIBHAV FUTURE BOOK AI</p>
-        <p>Learn Anything, Anywhere, Anytime 🌍</p>
+        👑 Powered by Vaibhav Wasade4-dev
+        <p>Study • Career • Business • Success</p>
       </footer>
+
+      <nav className="bottom">
+        <button onClick={() => setSection("Home")}>🏠<small>Home</small></button>
+        <button onClick={() => setSection("Chat")}>💬<small>Chat</small></button>
+        <button onClick={() => setSection("AI")}>👑<small>AI</small></button>
+        <button onClick={() => setSection("AI Tools")}>▦<small>Tools</small></button>
+        <button onClick={() => setSection("More")}>☰<small>More</small></button>
+      </nav>
     </div>
   );
 }
