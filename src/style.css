@@ -6,155 +6,257 @@
 body {
   margin: 0;
   font-family: Arial, sans-serif;
-  background: linear-gradient(135deg, #101827, #172554);
+  background: #020824;
   color: white;
 }
 
 .app {
-  max-width: 650px;
-  margin: auto;
-  padding: 24px 16px;
-  text-align: center;
+  min-height: 100vh;
+  padding: 16px;
+  padding-bottom: 100px;
+  background: radial-gradient(circle at top, #073c9c, #020824 65%);
 }
 
-.top {
-  background: linear-gradient(120deg, #2563eb, #7c3aed);
-  padding: 28px 12px;
-  border-radius: 20px;
-  margin-bottom: 24px;
-  box-shadow: 0 8px 25px #0006;
+.header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 15px 5px;
 }
 
-.top h1 {
-  font-size: 25px;
+.logo {
+  font-size: 42px;
 }
 
-.top p {
-  font-size: 16px;
+.header h1 {
+  margin: 0;
+  font-size: 23px;
+  font-weight: 900;
 }
 
-.language {
-  margin: 20px 0;
+.header h2 {
+  margin: 3px 0;
+  color: #ffe600;
+  font-size: 21px;
 }
 
-select {
-  display: block;
-  width: 100%;
-  padding: 14px;
-  margin-top: 10px;
-  border-radius: 12px;
-  font-size: 16px;
+.header h2 span {
+  color: #00eaff;
 }
 
-h2 {
-  color: #93c5fd;
+.header p {
+  margin: 5px 0;
+  font-size: 11px;
 }
 
-.menu {
+.settings {
+  margin-left: auto;
+  font-size: 21px;
+}
+
+.welcome {
+  padding: 20px;
+  margin: 12px 0;
+  border-radius: 22px;
+  background: linear-gradient(110deg, #087bff, #172be9);
+  box-shadow: 0 0 18px #007bff;
+}
+
+.welcome h2 {
+  margin: 0 0 8px;
+  font-size: 23px;
+}
+
+.welcome p {
+  margin: 0;
+}
+
+.heading {
+  margin: 24px 0 14px;
+  font-size: 19px;
+}
+
+.assistants {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 12px;
-  margin: 22px 0;
+}
+
+.assistant {
+  padding: 14px 8px;
+  text-align: center;
+  border-radius: 22px;
+  border: 2px solid #00cfff;
+  background: linear-gradient(160deg, #0759b9, #020b30);
+  box-shadow: 0 0 13px #007bff;
+}
+
+.priya {
+  border-color: #ff38db;
+  background: linear-gradient(160deg, #a900a9, #270044);
+  box-shadow: 0 0 13px #ff00c8;
+}
+
+.avatar {
+  font-size: 55px;
+}
+
+.assistant h2 {
+  margin: 8px 0;
+}
+
+.assistant p {
+  font-size: 12px;
+  min-height: 30px;
 }
 
 button {
-  background: #2563eb;
-  color: white;
-  border: none;
-  border-radius: 12px;
-  padding: 16px 8px;
-  font-size: 15px;
   cursor: pointer;
-}
-
-button:active {
-  background: #7c3aed;
-}
-
-.assistant, .result {
-  background: #1e293b;
-  border: 1px solid #475569;
-  padding: 20px;
-  border-radius: 18px;
-  margin-top: 25px;
-}
-
-textarea {
-  width: 100%;
-  min-height: 110px;
-  padding: 14px;
-  border-radius: 12px;
-  font-size: 16px;
-  margin: 12px 0;
+  color: white;
+  font-weight: bold;
 }
 
 .assistant button {
   width: 100%;
-  background: #16a34a;
+  padding: 12px 5px;
+  border: 0;
+  border-radius: 25px;
+  background: linear-gradient(90deg, #00aaff, #0061ff);
+}
+
+.priya button {
+  background: linear-gradient(90deg, #ff00a8, #a000ff);
+}
+
+.vraj {
+  margin-top: 18px;
+  padding: 14px;
+  text-align: center;
+  font-size: 24px;
+  font-weight: bold;
+  border: 2px solid #ffdc00;
+  border-radius: 30px;
+  color: #ffe600;
+  box-shadow: 0 0 15px #ffbd00;
+}
+
+.features {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.feature {
+  min-height: 105px;
+  padding: 12px 5px;
+  border: 0;
+  border-radius: 17px;
+  background: linear-gradient(145deg, #087dff, #0631a5);
+  box-shadow: 0 0 10px #006eff;
+}
+
+.feature span {
+  display: block;
+  font-size: 28px;
+  margin-bottom: 8px;
+}
+
+.feature b,
+.feature small {
+  display: block;
+  font-size: 12px;
+}
+
+.feature small {
+  margin-top: 4px;
+}
+
+.feature1 { background: linear-gradient(145deg, #00d878, #007c40); }
+.feature2 { background: linear-gradient(145deg, #a000ff, #5100a5); }
+.feature3 { background: linear-gradient(145deg, #ffad00, #e45b00); }
+.feature4 { background: linear-gradient(145deg, #00c96b, #006d39); }
+.feature5 { background: linear-gradient(145deg, #ff258c, #a50065); }
+
+.extra {
+  display: grid;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.extra button {
+  padding: 15px;
+  border: 1px solid #00cfff;
+  border-radius: 25px;
+  background: #073b9d;
+  text-align: left;
+  font-size: 15px;
+}
+
+.chatbox,
+.result {
+  margin-top: 22px;
+  padding: 18px;
+  border: 1px solid #00cfff;
+  border-radius: 20px;
+  background: #07183f;
+}
+
+.chatbox textarea {
+  width: 100%;
+  min-height: 90px;
+  padding: 12px;
+  border-radius: 12px;
+  border: 1px solid #00bfff;
+  background: #020824;
+  color: white;
+  font-size: 15px;
+}
+
+.chatbox button,
+.result button {
+  margin-top: 12px;
+  padding: 13px 20px;
+  border: 0;
+  border-radius: 25px;
+  background: #087dff;
 }
 
 footer {
-  margin-top: 35px;
-  color: #cbd5e1;
-  font-size: 13px;
-}
-
-@media (max-width: 400px) {
-  .menu {
-    grid-template-columns: 1fr;
-  }
-}
-
-/* VAIBHAV FUTURE BOOK AI - Global Design */
-
-html {
-  scroll-behavior: smooth;
-}
-
-body {
-  min-height: 100vh;
-  background: linear-gradient(135deg, #101827, #172554, #312e81);
-}
-
-button {
-  cursor: pointer;
-  transition: 0.3s ease;
-  border: none;
-  border-radius: 12px;
+  margin: 25px 0;
+  padding: 18px 5px;
+  text-align: center;
+  color: #ffe600;
   font-weight: bold;
 }
 
-button:hover {
-  transform: translateY(-2px);
-  filter: brightness(1.15);
+footer p {
+  color: white;
+  font-size: 12px;
 }
 
-input, textarea {
-  background: #ffffff;
-  color: #172554;
-  border: 2px solid #6366f1;
-  outline: none;
+.bottom {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  display: flex;
+  justify-content: space-around;
+  padding: 12px 3px;
+  background: #020b2b;
+  border-top: 2px solid #007bff;
+  box-shadow: 0 0 15px #006eff;
 }
 
-.menu {
-  gap: 15px;
+.bottom button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  border: 0;
+  background: transparent;
+  font-size: 21px;
 }
 
-.menu > * {
-  border-radius: 16px;
-  padding: 16px;
-  background: rgba(255,255,255,0.10);
-  border: 1px solid rgba(255,255,255,0.18);
-}
-
-.assistant {
-  border-radius: 20px;
-  padding: 18px;
-  background: linear-gradient(135deg, #1e40af, #6d28d9);
-  box-shadow: 0 8px 25px rgba(0,0,0,0.25);
-}
-
-footer {
-  text-align: center;
-  padding: 20px;
+.bottom small {
+  font-size: 11px;
 }
